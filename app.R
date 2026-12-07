@@ -14,11 +14,7 @@ ordem_variaveis <- c(
   "Teor de fósforo (P) para Grupo 2: Culturas exigentes (teor crítico igual grãos)",
   "Teor de potássio (K) para Grupo 2: Culturas exigentes (teor crítico igual grãos)",
   "pH", 
-  "MO%"#, 
-  # "Cu", 
-  # "Zn",
-  # "B",
-  # "Mn"
+  "MO%"
 )
 
 df <- fertfacil_dataframe %>%
@@ -62,9 +58,6 @@ paleta <- colorFactor(
   na.color = "#E0E0E0"
 )
 
-# ==============================================================================
-# 2. INTERFACE DO USUÁRIO (UI)
-# ==============================================================================
 ui <- fluidPage(
   titlePanel("FertFacil - Análise Regional Emater/RS-Ascar"),
   
@@ -73,7 +66,6 @@ ui <- fluidPage(
     column(
       width = 4,
       wellPanel(
-        helpText("Filtre os dados para ajustar a análise:"),
         selectizeInput(
           "filtro_regiao",
           "Selecione o escritório regional:",
@@ -173,11 +165,7 @@ server <- function(input, output, session) {
               "Teor de fósforo (P) para Grupo 2: Culturas exigentes (teor crítico igual grãos)" = "P%",
               "Teor de potássio (K) para Grupo 2: Culturas exigentes (teor crítico igual grãos)" = "K%",
               "pH"  = "pH",
-              "MO%" = "MO%"#,
-              # "Cu"  = "Cu",
-              # "Zn"  = "Zn",
-              # "B"   = "B",
-              # "Mn"  = "Mn"
+              "MO%" = "MO%"
             ),
             Variavel_Label = paste0(Nome_Limpo, " (n = ", format(Total, big.mark = "."), ")"),
             Variavel_Label = factor(Variavel_Label, levels = unique(Variavel_Label[order(`Variável`)]))
