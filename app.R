@@ -122,7 +122,7 @@ server <- function(input, output, session) {
       plot_id <- paste0("grafico_prof_", make.names(prof))
       tagList(
         h4(paste("Profundidade:", prof)),
-        plotlyOutput(plot_id, height = "450px"),
+        plotlyOutput(plot_id, height = "300px"),
         hr()
       )
     })
