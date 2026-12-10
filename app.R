@@ -7,9 +7,9 @@ library(leaflet)
 library(googledrive)
 # Desativar autenticação se o link for público
 drive_deauth()
-fertfacil_dataframe <- read.csv(drive_download(as_id("https://drive.google.com/file/d/1REP1AMnqrWxjLw_vTizrpyHZSmlocmVf/view?usp=sharing"), overwrite = TRUE)$local_path, stringsAsFactors = FALSE, check.names = FALSE,encoding = "latin1")
+fertfacil_dataframe <- read.csv(drive_download(as_id("https://drive.google.com/file/d/16LtJIBQFWFvCL2HQfaPQUz4D9SpJeCMA/view?usp=sharing"), overwrite = TRUE)$local_path, stringsAsFactors = FALSE, check.names = FALSE,encoding = "latin1")
 
-ordem_niveis <- c("Muito Baixo", "Baixo", "Médio", "Médio a Muito Alto", "Alto")
+ordem_niveis <- c("Muito Baixo", "Baixo", "Médio", "Alto", "Alto a Muito Alto")
 ordem_variaveis <- c(
   "Teor de fósforo (P) para Grupo 2: Culturas exigentes (teor crítico igual grãos)",
   "Teor de potássio (K) para Grupo 2: Culturas exigentes (teor crítico igual grãos)",
@@ -147,8 +147,8 @@ server <- function(input, output, session) {
       "Muito Baixo"        = "indianred2",
       "Baixo"              = "sandybrown",
       "Médio"              = "gold",
-      "Médio a Muito Alto" = "yellowgreen",
-      "Alto"               = "darkolivegreen4"
+      "Alto" = "yellowgreen",
+      "Alto a Muito Alto"               = "darkolivegreen4"
     )
     
     lapply(profs_disponiveis, function(prof) {
