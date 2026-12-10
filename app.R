@@ -7,7 +7,7 @@ library(leaflet)
 library(googledrive)
 # Desativar autenticação se o link for público
 drive_deauth()
-fertfacil_dataframe <- read.csv(drive_download(as_id("https://drive.google.com/file/d/16LtJIBQFWFvCL2HQfaPQUz4D9SpJeCMA/view?usp=sharing"), overwrite = TRUE)$local_path, stringsAsFactors = FALSE, check.names = FALSE,encoding = "latin1")
+fertfacil_dataframe <- read.csv(drive_download(as_id("https://drive.google.com/file/d/16LtJIBQFWFvCL2HQfaPQUz4D9SpJeCMA/view?usp=sharing"), overwrite = TRUE)$local_path, sep=";",stringsAsFactors = FALSE, check.names = FALSE,encoding = "latin1")
 
 ordem_niveis <- c("Muito Baixo", "Baixo", "Médio", "Alto", "Alto a Muito Alto")
 ordem_variaveis <- c(
